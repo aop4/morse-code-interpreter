@@ -1,0 +1,26 @@
+.morse-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.decoded-msg, .morse-code {
+  font-size: 1em;
+  min-height: 1.2em;
+}
+
+.morse-title {
+  font-family: monospace;
+  font-weight: bold;
+}
+
+.signal-button {
+  font-size: 2em;
+  cursor: pointer;
+}
+
+.legend {
+  padding-top: 1em;
+}

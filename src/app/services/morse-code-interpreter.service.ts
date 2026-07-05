@@ -6,7 +6,7 @@ import { Observable, Subject } from 'rxjs';
 @Injectable({
   providedIn: 'root',
 })
-export class MorseCodeInterpreter {
+export class MorseCodeInterpreterService {
 
   private readonly characterEmitter = new Subject<string>();
   /**
@@ -57,7 +57,7 @@ export class MorseCodeInterpreter {
   }
 
   stopSignal() {
-    if (!this.signalStartTime) {
+    if (!this.hasSignalStarted()) {
       return;
     }
 
@@ -69,6 +69,10 @@ export class MorseCodeInterpreter {
   private clearTimeouts() {
     clearTimeout(this.endOfLetterTimeoutId);
     clearTimeout(this.endOfWordTimeoutId);
+  }
+
+  private hasSignalStarted(): boolean {
+    return !!this.signalStartTime;
   }
 
   private interpretSignal() {
@@ -98,9 +102,10 @@ export class MorseCodeInterpreter {
   }
 
   private onPauseBetweenLetters() {
-    this.characterEmitter.next(
-      Constants.morseCodeToCharacterMap.get(this._currentLetterInMorse) || ''
-    );
+    let nextLetter = Constants.morseCodeToCharacterMap.get(this._currentLetterInMorse) || '';
+
+    this.characterEmitter.next(nextLetter);
+    
     this._currentLetterInMorse = '';
   }
 

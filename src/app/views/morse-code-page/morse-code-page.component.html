@@ -1,0 +1,7 @@
+<div class="morse-container">
+  <h1 class="morse-title">Morse Code Interpreter</h1>
+  <p class="decoded-msg">{{ decodedMessage }}</p>
+  <p class="morse-code">{{ morseCodeService.currentLetterInMorse }}</p>
+  <button class="signal-button" (pointerdown)="startSignal()" (pointerup)="stopSignal()">🔘</button>
+  <app-morse-code-legend class="legend"></app-morse-code-legend>
+</div>

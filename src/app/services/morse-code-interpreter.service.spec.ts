@@ -1,15 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 
-import { MorseCodeInterpreter } from './morse-code-interpreter';
+import { MorseCodeInterpreterService } from './morse-code-interpreter.service';
 import { Constants } from '../util/constants';
 
-describe('MorseCodeInterpreter', () => {
+describe('MorseCodeInterpreterService', () => {
 
-  let service: MorseCodeInterpreter;
+  let service: MorseCodeInterpreterService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(MorseCodeInterpreter);
+    service = TestBed.inject(MorseCodeInterpreterService);
     vi.useFakeTimers();
   });
 

@@ -1,5 +1,5 @@
 export abstract class Constants {
-  static readonly DEFAULT_DOT_DURATION_MS = 300;
+  static readonly DEFAULT_DOT_DURATION_MS = 150;
 
   static readonly morseCodeToCharacterMap: ReadonlyMap<string, string> = new Map([
     ['.-',    'A'],

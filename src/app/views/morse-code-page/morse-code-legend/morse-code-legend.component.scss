@@ -1,0 +1,20 @@
+.legend-item {
+  padding: 3px 3px 0 3px;
+}
+
+.legend-morse-code, .legend-character {
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 0.9em;
+}
+
+.legend-container {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(13, 1fr);
+  align-items: space-between;
+
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
