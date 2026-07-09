@@ -4,4 +4,5 @@
   <p class="morse-code">{{ morseCodeService.currentLetterInMorse }}</p>
   <button class="signal-button" (pointerdown)="startSignal()" (pointerup)="stopSignal()">🔘</button>
   <app-morse-code-legend class="legend"></app-morse-code-legend>
+  <audio #beeper src="/morse-code-tone.mp3"></audio>
 </div>

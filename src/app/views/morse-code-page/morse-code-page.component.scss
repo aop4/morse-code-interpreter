@@ -7,7 +7,7 @@
 }
 
 .decoded-msg, .morse-code {
-  font-size: 1em;
+  font-size: 1.3em;
   min-height: 1.2em;
 }
 
@@ -19,6 +19,7 @@
 .signal-button {
   font-size: 2em;
   cursor: pointer;
+  opacity: 70%;
 }
 
 .legend {

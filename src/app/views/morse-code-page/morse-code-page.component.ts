@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, HostListener, NgZone, OnDestroy } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, HostListener, NgZone, OnDestroy, ViewChild } from '@angular/core';
 import { MorseCodeInterpreterService } from '../../services/morse-code-interpreter.service';
 import { Subscription } from 'rxjs';
 import { MorseCodeLegendComponent } from './morse-code-legend/morse-code-legend.component';
@@ -15,6 +15,9 @@ export class MorseCodePageComponent implements OnDestroy {
 
   characterSubscription!: Subscription;
 
+  @ViewChild('beeper')
+  beeper!: ElementRef;
+
   constructor(public readonly morseCodeService: MorseCodeInterpreterService,
               private readonly changeDetector: ChangeDetectorRef,
               private readonly ngZone: NgZone) {
@@ -30,22 +33,26 @@ export class MorseCodePageComponent implements OnDestroy {
 
   startSignal() {
     this.morseCodeService.startSignal();
+
+    this.beeper.nativeElement.play();
   }
 
   stopSignal() {
     this.morseCodeService.stopSignal();
+
+    this.beeper.nativeElement.pause();
   }
 
-  @HostListener('window:keypress', ['$event'])
+  @HostListener('window:keydown', ['$event'])
   onKeyPress(event: KeyboardEvent) {
-    if (!event.repeat && this.isSignalingKey(event.key)) {
+    if (!event.repeat && this.isSignalKeypress(event)) {
       this.startSignal();
     }
   }
 
   @HostListener('window:keyup', ['$event'])
   onKeyUp(event: KeyboardEvent) {
-    if (this.isSignalingKey(event.key)) {
+    if (this.isSignalKeypress(event)) {
       this.stopSignal();
     }
   }
@@ -54,8 +61,8 @@ export class MorseCodePageComponent implements OnDestroy {
     this.characterSubscription.unsubscribe();
   }
 
-  private isSignalingKey(keyName: string) {
-    return keyName === 'Enter' || keyName === ' ';
+  private isSignalKeypress(event: KeyboardEvent) {
+    return event.key === 'Enter' || event.key === ' ';
   }
 
 }
