@@ -19,14 +19,11 @@ export class MorseCodePageComponent implements OnDestroy {
   beeper!: ElementRef;
 
   constructor(public readonly morseCodeService: MorseCodeInterpreterService,
-              private readonly changeDetector: ChangeDetectorRef,
-              private readonly ngZone: NgZone) {
+              private readonly changeDetector: ChangeDetectorRef) {
 
     this.characterSubscription = this.morseCodeService.characterEmitted.subscribe(char => {
-      this.ngZone.run(() => {
-        this.decodedMessage += char;
-        this.changeDetector.detectChanges();
-      });
+      this.decodedMessage += char;
+      this.changeDetector.detectChanges();
     });
     
   }
@@ -34,19 +31,25 @@ export class MorseCodePageComponent implements OnDestroy {
   startSignal() {
     this.morseCodeService.startSignal();
 
-    this.beeper.nativeElement.play();
+    this.beeper?.nativeElement?.play();
   }
 
   stopSignal() {
     this.morseCodeService.stopSignal();
 
-    this.beeper.nativeElement.pause();
+    this.beeper?.nativeElement?.pause();
   }
 
   @HostListener('window:keydown', ['$event'])
   onKeyPress(event: KeyboardEvent) {
-    if (!event.repeat && this.isSignalKeypress(event)) {
+    if (event.repeat) {
+      return;
+    }
+
+    if (this.isSignalKeypress(event)) {
       this.startSignal();
+    } else if (this.isDeleteKeypress(event)) {
+      this.deleteCharacter();
     }
   }
 
@@ -63,6 +66,14 @@ export class MorseCodePageComponent implements OnDestroy {
 
   private isSignalKeypress(event: KeyboardEvent) {
     return event.key === 'Enter' || event.key === ' ';
+  }
+
+  private isDeleteKeypress(event: KeyboardEvent) {
+    return event.key === 'Backspace' || event.key === 'Delete';
+  }
+
+  private deleteCharacter() {
+    this.decodedMessage = this.decodedMessage.trim().slice(0, -1);
   }
 
 }
