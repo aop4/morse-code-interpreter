@@ -6,8 +6,16 @@
   justify-content: center;
 }
 
-.decoded-msg, .morse-code {
+.decoded-msg {
   font-size: 1.3em;
+}
+
+.morse-code {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.decoded-msg, .morse-code {
   min-height: 1.2em;
 }
 
@@ -17,9 +25,10 @@
 }
 
 .signal-button {
-  font-size: 2em;
+  font-size: 4em;
   cursor: pointer;
   opacity: 70%;
+  border-color: #ddd;
 }
 
 .legend {
