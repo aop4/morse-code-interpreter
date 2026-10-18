@@ -30,19 +30,19 @@ describe('MorseCodeInterpreterComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('should render title', () => {
     expect(compiled.querySelector('h1.morse-title')?.textContent).toContain('Morse Code Interpreter');
   });
 
-  it('should leave morse code blank on startup', async () => {
+  it('should leave morse code blank on startup', () => {
     expect(compiled.querySelector('.morse-code')?.textContent).toEqual('');
   });
 
-  it('should leave decoded message blank on startup', async () => {
+  it('should leave decoded message blank on startup', () => {
     expect(compiled.querySelector('.decoded-msg')?.textContent).toEqual('');
   });
 
-  it('should interpret click events', async () => {
+  it('should interpret click events', () => {
     let signalButton: DebugElement = fixture.debugElement.query(By.css('.signal-button'));
     signalButton.triggerEventHandler('pointerdown');
     vi.advanceTimersByTime(component.morseCodeService.dashDuration);
@@ -52,7 +52,7 @@ describe('MorseCodeInterpreterComponent', () => {
     expect(compiled.querySelector('.morse-code')?.textContent).toEqual('-');
   });
 
-  it('should populate morse code as the user taps', async () => {
+  it('should populate morse code as the user taps', () => {
     dot();
     dot();
     dot();
@@ -61,7 +61,7 @@ describe('MorseCodeInterpreterComponent', () => {
     expect(compiled.querySelector('.morse-code')?.textContent).toEqual('...');
   });
 
-  it('should erase morse code when the user pauses between letters', async () => {
+  it('should erase morse code when the user pauses between letters', () => {
     dot();
     dot();
     dot();
@@ -71,7 +71,7 @@ describe('MorseCodeInterpreterComponent', () => {
     expect(compiled.querySelector('.morse-code')?.textContent).toEqual('');
   });
 
-  it('should populate decoded message after a pause between letters', async () => {
+  it('should populate decoded message after a pause between letters', () => {
     dot();
     dot();
     dot();
@@ -89,7 +89,7 @@ describe('MorseCodeInterpreterComponent', () => {
     expect(compiled.querySelector('.decoded-msg')?.textContent).toEqual('SOS');
   });
 
-  it('should populate decoded message with spaces after a pause between words', async () => {
+  it('should populate decoded message with spaces after a pause between words', () => {
     dot(); dot(); dot();
     pauseBetweenLetters();
     dash(); dash(); dash();
@@ -109,7 +109,7 @@ describe('MorseCodeInterpreterComponent', () => {
     expect(compiled.querySelector('.decoded-msg')?.textContent).toEqual('SOS SOS ');
   });
 
-  it('should delete a character when you press backspace', async () => {
+  it('should delete a character when you press backspace', () => {
     dot(); dot(); dot();
     pauseBetweenLetters();
     dash(); dash(); dash();
@@ -129,7 +129,7 @@ describe('MorseCodeInterpreterComponent', () => {
     expect(compiled.querySelector('.decoded-msg')?.textContent).toEqual('SO');
   });
 
-  it('should delete a character when you press delete', async () => {
+  it('should delete a character when you press delete', () => {
     dot(); dot(); dot();
     pauseBetweenLetters();
     dash(); dash(); dash();
@@ -149,7 +149,7 @@ describe('MorseCodeInterpreterComponent', () => {
     expect(compiled.querySelector('.decoded-msg')?.textContent).toEqual('SO');
   });
 
-  it('should ignore a repeat keypress event', async () => {
+  it('should ignore a repeat keypress event', () => {
     component.onKeyPress({
       repeat: true,
       key: ' '
@@ -166,6 +166,34 @@ describe('MorseCodeInterpreterComponent', () => {
     fixture.changeDetectorRef.detectChanges();
 
     expect(compiled.querySelector('.decoded-msg')?.textContent).toEqual('');
+  });
+
+  it('should use fastest interpreter speed when the speed slider is at its max', () => {
+    component.speedSliderChanged('1');
+    expect(component.morseCodeService.dotDuration).toEqual(component.minDotDuration);
+  });
+
+  it('should use slowest interpreter speed when the speed slider is at its min', () => {
+    component.speedSliderChanged('0');
+    expect(component.morseCodeService.dotDuration).toEqual(component.maxDotDuration);
+  });
+
+  it('should set fractional interpreter speeds', () => {
+    expect(component.minDotDuration).toEqual(50);
+    expect(component.maxDotDuration).toEqual(300);
+    component.speedSliderChanged('0.5');
+
+    expect(component.morseCodeService.dotDuration).toEqual(175); // halfway between min and max
+  });
+
+  it('should display interpreter speeds', () => {
+    component.morseCodeService.dotDuration = 100;
+    fixture.changeDetectorRef.detectChanges();
+    
+    expect(compiled.querySelector('#dot-duration')?.textContent).toEqual('Dot duration: 0.10 seconds');
+    expect(compiled.querySelector('#dash-duration')?.textContent).toEqual('Dash duration: 0.30 seconds');
+    expect(compiled.querySelector('#letter-duration')?.textContent).toEqual('Pause between letters: 0.30 seconds');
+    expect(compiled.querySelector('#word-duration')?.textContent).toEqual('Pause between words: 0.70 seconds');
   });
 
   /**

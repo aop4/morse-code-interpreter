@@ -11,6 +11,10 @@ import { MorseCodeLegendComponent } from './morse-code-legend/morse-code-legend.
 })
 export class MorseCodePageComponent implements OnDestroy {
 
+  readonly minDotDuration: number = 50;
+  readonly maxDotDuration: number = 300;
+  sliderValue: string = '0.6';
+
   decodedMessage: string = '';
 
   characterSubscription!: Subscription;
@@ -25,7 +29,7 @@ export class MorseCodePageComponent implements OnDestroy {
       this.decodedMessage += char;
       this.changeDetector.detectChanges();
     });
-    
+    this.speedSliderChanged(this.sliderValue);
   }
 
   startSignal() {
@@ -58,6 +62,26 @@ export class MorseCodePageComponent implements OnDestroy {
     if (this.isSignalKeypress(event)) {
       this.stopSignal();
     }
+  }
+
+  /**
+   * Sets the duration of morse code signals, which determines the speed of the morse code interpreter.
+   * The slider used to set the value works as follows: the higher the slider value, the greater
+   * the speed of the morse code interpreter and the *lower* the signal duration. The slider value
+   * is inversely related to signal duration.
+   * @param sliderValue a decimal value between 0 (if the slider is all the way on the left side)
+   * and 1 (if the slider is all the way on the right side).
+   */
+  speedSliderChanged(sliderValue: string) {
+    this.sliderValue = sliderValue;
+
+    let durationRange = this.maxDotDuration - this.minDotDuration;
+    let fractionOfRange = 1 - parseFloat(sliderValue);
+    this.morseCodeService.dotDuration = this.minDotDuration + (durationRange * fractionOfRange);
+  }
+
+  displayDuration(durationMs: number): string {
+    return `${(durationMs / 1000).toFixed(2)} seconds`;
   }
 
   ngOnDestroy() {

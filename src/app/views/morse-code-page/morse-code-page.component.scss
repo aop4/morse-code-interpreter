@@ -32,5 +32,20 @@
 }
 
 .legend {
-  padding-top: 1em;
+  padding: 1em 0;
+}
+
+.speed-slider-label {
+  font-family: monospace;
+  font-size: 1.2em;
+  padding-top: 20px;
+}
+
+#speed-slider {
+  padding-bottom: 5px;
+}
+
+.duration-label {
+  font-family: monospace;
+  padding-top: 2px;
 }
