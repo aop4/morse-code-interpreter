@@ -104,9 +104,9 @@ export class MorseCodeInterpreterService {
   private onPauseBetweenLetters() {
     let nextLetter = Constants.morseCodeToCharacterMap.get(this._currentLetterInMorse) || '';
 
-    this.characterEmitter.next(nextLetter);
-    
     this._currentLetterInMorse = '';
+
+    this.characterEmitter.next(nextLetter);
   }
 
   private onPauseBetweenWords() {
