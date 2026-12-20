@@ -1,4 +1,10 @@
-# MorseCodeInterpreter
+# Morse Code Interpreter
+
+This project is live at https://aop4.github.io/morse-code-interpreter.
+
+It's a web page that interprets and displays messages entered in morse code. It's intended as a learning tool but may be useful as a communication aid for people with certain disabilities.
+
+# Development docs
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.8.
 
