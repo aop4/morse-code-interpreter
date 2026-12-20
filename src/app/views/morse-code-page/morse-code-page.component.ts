@@ -89,7 +89,7 @@ export class MorseCodePageComponent implements OnDestroy {
   }
 
   private isSignalKeypress(event: KeyboardEvent) {
-    return event.key === 'Enter' || event.key === ' ';
+    return event.key === 'Enter' || event.key === ' ' || /^[a-zA-Z]{1}$/.test(event.key);
   }
 
   private isDeleteKeypress(event: KeyboardEvent) {
