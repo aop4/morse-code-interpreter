@@ -26,29 +26,31 @@
 
 .signal-button, .help-button {
   cursor: pointer;
-  background: none;
   border: none;
+}
+
+.signal-button {
+  background: url('telegraph-button.svg');
+  background-size: contain;
+  width: 110px;
+  height: 110px;
+  user-select: none;
 }
 
 .help-button {
   position: fixed;
   right: 30px;
   bottom: 30px;
+  background: url('help-button.png');
+  background-size: contain;
+  width: 50px;
+  height: 50px;
+  user-select: none;
   opacity: 60%;
 }
 
 .help-button:hover {
   opacity: 100%;
-}
-
-.telegraph-icon {
-  width: 110px;
-  height: 110px;
-}
-
-.help-icon {
-  width: 50px;
-  height: 50px;
 }
 
 .legend {
