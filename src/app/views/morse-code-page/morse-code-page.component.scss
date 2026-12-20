@@ -24,15 +24,31 @@
   font-weight: bold;
 }
 
-.signal-button {
+.signal-button, .help-button {
   cursor: pointer;
   background: none;
   border: none;
 }
 
+.help-button {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  opacity: 60%;
+}
+
+.help-button:hover {
+  opacity: 100%;
+}
+
 .telegraph-icon {
   width: 110px;
   height: 110px;
+}
+
+.help-icon {
+  width: 50px;
+  height: 50px;
 }
 
 .legend {
@@ -52,4 +68,17 @@
 .duration-label {
   font-family: monospace;
   padding-top: 2px;
+}
+
+#help-dialog {
+  width: 90%;
+  max-width: 400px;
+  font-family: monospace;
+  font-size: 1.2em;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+
+  button {
+    border: 1px solid #aaa;
+  }
 }
