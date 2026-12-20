@@ -2,8 +2,6 @@
 
   <h1 class="morse-title">Morse Code Interpreter</h1>
 
-  <button class="help-button" command="show-modal" commandfor="help-dialog"></button>
-
   <p class="decoded-msg">{{ decodedMessage }}</p>
   <p class="morse-code">{{ morseCodeService.currentLetterInMorse }}</p>
 
@@ -26,6 +24,7 @@
   <span class="duration-label" id="letter-duration">Pause between letters: {{ displayDuration(this.morseCodeService.pauseBetweenLetters) }}</span>
   <span class="duration-label" id="word-duration">Pause between words: {{ displayDuration(this.morseCodeService.pauseBetweenWords) }}</span>
 
+  <button class="help-button" command="show-modal" commandfor="help-dialog"></button>
   <dialog id="help-dialog">
     <p>To start a signal, click the button or press Space, Enter, or any letter key. To end the signal, release the button you pushed.</p>
     <p>A short press sends a "dot" signal. A long press sends a "dash" signal.</p>
