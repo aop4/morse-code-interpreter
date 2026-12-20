@@ -3,7 +3,9 @@
   <p class="decoded-msg">{{ decodedMessage }}</p>
   <p class="morse-code">{{ morseCodeService.currentLetterInMorse }}</p>
 
-  <button class="signal-button" (pointerdown)="startSignal()" (pointerup)="stopSignal()">🔘</button>
+  <button class="signal-button" (pointerdown)="startSignal()" (pointerup)="stopSignal()">
+    <img class="telegraph-icon" src="telegraph-button.svg">
+  </button>
 
   <app-morse-code-legend class="legend"></app-morse-code-legend>
 

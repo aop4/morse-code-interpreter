@@ -25,10 +25,14 @@
 }
 
 .signal-button {
-  font-size: 4em;
   cursor: pointer;
-  opacity: 70%;
-  border-color: #ddd;
+  background: none;
+  border: none;
+}
+
+.telegraph-icon {
+  width: 110px;
+  height: 110px;
 }
 
 .legend {
